@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhanvantri: medical travel, airport to airport</title>
+<meta name="claude:search" content="A medical tourism website prototype for treatment in India. Visitors read about surgery, visa and travel support, patients send and track enquiries, and an admin view updates each case.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#f3f8f8;--card:#fff;--ink:#0d3b42;--mut:#52696d;--line:#cfe0e1;--teal:#0f6e73;--sun:#ffb627;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c2024;--card:#132e33;--ink:#e6f3f3;--mut:#9bb8bb;--line:#28494f;--teal:#5cc6c4;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c2024;--card:#132e33;--ink:#e6f3f3;--mut:#9bb8bb;--line:#28494f;--teal:#5cc6c4;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Source Sans 3',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}h1{font-size:clamp(2.2rem,6vw,4rem);max-width:15ch}h2{margin-top:2em}
+.wrap{max-width:960px;margin:auto;padding:0 18px 48px}
+nav{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}nav b{margin-right:auto;font-size:1.2rem}
+a{color:var(--teal);font-weight:600}
+button,.btn{font:600 1rem 'Source Sans 3',sans-serif;background:var(--sun);color:#10292d;border:0;border-radius:6px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.route{list-style:none;padding:0;margin:0;border-left:4px dashed var(--teal)}.route li{padding:0 0 18px 22px;position:relative}.route li::before{content:"";position:absolute;left:-10px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--sun)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+form,.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+label{display:block;font-weight:600;margin-bottom:12px}input,select,textarea{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<nav><b>Dhanvantri</b><a href="#home">Home</a><a href="#patient">Patient portal</a><a href="#admin">Admin</a></nav>
+
+<main id="home">
+<h1 style="margin-top:1.2em">Surgery in India, with us from landing to take-off</h1>
+<p>High-value treatment at a much lower cost than in many countries. One coordinator handles your hospital, visa, travel and stay until you are back at the airport.</p>
+<a class="btn" href="#patient">Request a free estimate</a>
+
+<h2>Your journey with us</h2>
+<ol class="route">
+<li><h3>Medical review</h3>Send your reports. Partner doctors suggest a treatment plan and written estimate.</li>
+<li><h3>Visa support</h3>We prepare the hospital invitation letter and guide your medical visa and attendant visa application.</li>
+<li><h3>Flights and arrival</h3>We help book travel and meet you at the airport.</li>
+<li><h3>Hospital and surgery</h3>Admission, interpreter and daily updates for your family.</li>
+<li><h3>Recovery</h3>Nearby stay, follow-up visits and a fit-to-fly check by your doctor.</li>
+<li><h3>Return to the airport</h3>We take you to your departure and share your medical records.</li>
+</ol>
+<p><strong>Our assurance:</strong> a named coordinator supports you at every step above. Medical results vary by patient, so no surgical outcome is guaranteed.</p>
+
+<h2>Indicative surgery costs</h2>
+<div class="scroll"><table><tr><th>Procedure</th><th>India (sample, USD)</th><th>United States (sample, USD)</th></tr>
+<tr><td>Heart bypass</td><td>5,000–8,000</td><td>70,000+</td></tr>
+<tr><td>Knee replacement</td><td>4,000–7,000</td><td>30,000+</td></tr>
+<tr><td>Hip replacement</td><td>5,000–8,000</td><td>30,000+</td></tr>
+<tr><td>Kidney transplant</td><td>13,000–18,000</td><td>250,000+</td></tr></table></div>
+<p>Sample figures only. Your written estimate comes from the treating hospital.</p>
+</main>
+
+<div id="auth" class="panel" hidden><h3>Verify your email</h3>
+<form id="send"><label>Email<input id="em" type="email" required></label><button>Send code</button></form>
+<form id="ver" hidden><label>Code from your email<input id="otp" inputmode="numeric" autocomplete="one-time-code" required></label><button>Verify code</button></form>
+<p id="am" role="status"></p></div>
+<p id="who" hidden><span id="wt"></span> <button id="out">Sign out</button></p>
+<main id="patient" hidden>
+<h2>Patient portal</h2>
+<div class="grid" id="portal" hidden>
+<form id="f"><h3>Request an estimate</h3>
+<label>Full name<input name="name" required></label>
+<label>Country<input name="country" required></label>
+<label>Treatment<select name="treat"><option>Heart bypass</option><option>Knee replacement</option><option>Hip replacement</option><option>Kidney transplant</option><option>Other</option></select></label>
+<label>Preferred travel date<input name="date" type="date"></label>
+<label><input type="checkbox" name="visa" style="width:auto"> I need visa support</label>
+<button>Send enquiry</button><p id="msg" role="status"></p></form>
+<div class="panel"><h3>Your cases</h3><div class="scroll"><table id="mine"></table></div></div>
+</div>
+</main>
+
+<main id="admin" hidden>
+<h2>Admin dashboard</h2>
+<div id="dash" hidden><p id="sum"></p><div class="scroll"><table id="t"></table></div></div>
+</main>
+</div>
+<script src="app.js"></script></body></html>
